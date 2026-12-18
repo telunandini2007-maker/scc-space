@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Space Explorer - Nandini</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family: Arial; }
+body { background:#000010; color:white; overflow-x:hidden; }
+
+/* STARS ANIMATION */
+.stars { position:fixed; width:100%; height:100%; z-index:0; }
+.star { position:absolute; background:white; border-radius:50%; animation: twinkle 2s infinite; }
+@keyframes twinkle { 0%,100%{opacity:0.2} 50%{opacity:1} }
+
+/* HEADER */
+header { text-align:center; padding:50px 20px; position:relative; z-index:1; }
+header h1 { font-size:50px; color:#FFD700; animation: float 3s ease-in-out infinite; }
+header p { font-size:20px; margin-top:10px; color:#87CEEB; }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-15px)} }
+
+/* ROCKET */
+.rocket { font-size:80px; text-align:center; animation: rocketFly 5s ease-in-out infinite; position:relative; z-index:1; }
+@keyframes rocketFly { 0%{transform:translateY(0) rotate(-10deg)} 50%{transform:translateY(-40px) rotate(10deg)} 100%{transform:translateY(0) rotate(-10deg)} }
+
+/* CARDS */
+.container { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; padding:20px; position:relative; z-index:1; }
+.card { background:#1a1a3a; width:280px; padding:20px; border-radius:20px; text-align:center; border:2px solid #444; transition:0.3s; }
+.card:hover { transform:scale(1.08); border-color:#FFD700; box-shadow:0 0 20px #FFD700; }
+.card img { width:100%; height:180px; object-fit:cover; border-radius:15px; }
+.card h2 { margin:15px 0 10px; color:#FFD700; }
+.card p { color:#ccc; font-size:15px; line-height:1.5; }
+.card button { margin-top:12px; padding:10px 20px; border:none; border-radius:20px; background:#FFD700; font-weight:bold; cursor:pointer; }
+.card button:hover { background:white; }
+
+footer { text-align:center; padding:30px; color:#888; position:relative; z-index:1; }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<header>
+<h1>🌌 SPACE EXPLORER 🌌</h1>
+<p>By T. Nandini | B.Tech CSE | Turning ideas into working projects</p>
+</header>
+
+<div class="rocket">🚀</div>
+
+<div class="container">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=500">
+<h2>🌍 Earth</h2>
+<p>Manam unde oka okka planet. Neelu, chetlu, manushulu unna okka planet.</p>
+<button onclick="alert('Earth is our Home! 🌍')">Explore</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=500">
+<h2>🌙 Moon</h2>
+<p>Earth ki daggara lo unna satellite. Night lo veluguthu kanipisthundi.</p>
+<button onclick="alert('Moon is 384,400 km away! 🌙')">Explore</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=500">
+<h2>🔴 Mars</h2>
+<p>Red Planet ani pilustharu. Future lo manushulu vellalani anukune planet.</p>
+<button onclick="alert('Mars is Red Planet! 🔴')">Explore</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=500">
+<h2>✨ Galaxy</h2>
+<p>Koti kotla stars kalisi okka Galaxy avthundi. Manadhi Milky Way Galaxy.</p>
+<button onclick="alert('We live in Milky Way! ✨')">Explore</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1447433589675-4aaa569f3e05?w=500">
+<h2>☀️ Sun</h2>
+<p>Manaku light, heat iche star. Sun lekunda manam bathakalemu.</p>
+<button onclick="alert('Sun is a Star! ☀️')">Explore</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1454789548928-9efd52dc4031?w=500">
+<h2>🪐 Saturn</h2>
+<p>Rings unna andamaina planet. Chudataniki chala beautiful ga untundi.</p>
+<button onclick="alert('Saturn has beautiful Rings! 🪐')">Explore</button>
+</div>
+
+</div>
+
+<footer>
+<p>Made with ❤️ by T. Nandini</p>
+</footer>
+
+<script>
+// Stars create cheyadam
+let starsDiv = document.getElementById('stars');
+for(let i=0;i<100;i++){
+  let s = document.createElement('div');
+  s.className='star';
+  s.style.left = Math.random()*100+'%';
+  s.style.top = Math.random()*100+'%';
+  s.style.width = s.style.height = (Math.random()*3+1)+'px';
+  s.style.animationDelay = Math.random()*2+'s';
+  starsDiv.appendChild(s);
+}
+</script>
+
+</body>
+</html>fnfn
